@@ -1,6 +1,8 @@
 * {
     margin: 0;
     padding: 0;
+    font-family: "Poppins";
+    color: var(--text);
     box-sizing: border-box;
     scroll-behavior: smooth;
     position: relative;
@@ -12,4 +14,15 @@ html {
 
 a {
     text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+:root {
+    --header_footer: rgb(64, 46, 41);
+    --main: rgb(28, 11, 4);
+    --text: whitesmoke;
+    --text_dark: rgb(164, 147, 147);
 }

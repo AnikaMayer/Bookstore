@@ -1,0 +1,41 @@
+body {
+    min-height: 100dvh;
+    background-color: var(--main);
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+header {
+    height: 80px;
+    background: var(--header_footer);
+    display: flex;
+    align-items: center;
+    padding: 0 140px;
+    gap: 5px;
+
+    img {
+        height: 75px;
+        width: auto;
+    }
+
+    p {
+        font-size: 40px;
+        font-weight: 800;
+    }
+}
+
+footer {
+    height: 80px;
+    background: var(--header_footer);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    p {
+        color: var(--text_dark);
+    }
+}
