@@ -14,9 +14,10 @@ function renderCardsTemplate(i) {
                             <th>
                                 <p>${books[i].price}</p>
                             </th>
-                            <th class="like">
-                                <p>${books[i].likes}</p>
-                                <img src="./assets/icons/heart.png" alt="">
+                            <th id="like_box${i}" class="like">
+                                <p id="like_counter${i}"></p>
+                                <button id="like_btn${i}" class="like_button" onclick="changeLikeStatus(${i})">
+                                </button>
                             </th>
                         </tr>
                     </thead>
@@ -60,4 +61,16 @@ function renderCommentsTemplate(i, index) {
             <td>${books[i].comments[index].comment}</td>
         </tr>
     `
+}
+
+function renderEmptyHeart() {
+    return /*html*/`
+            <img src="./assets/icons/heart.png" alt="like_button">
+        `
+}
+
+function renderFullHeart() {
+    return /*html*/`
+            <img src="./assets/icons/heart_full.png" alt="like_button">
+        `
 }

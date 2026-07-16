@@ -4,22 +4,24 @@ function renderCards() {
     for (let i = 0; i < books.length; i++) {
     bookCardRef.innerHTML += renderCardsTemplate(i);
     renderComments(i);
+    renderLike(i);
     }
 }
 
 function renderComments(i) {
     const commentBoxRef = document.getElementById(`comments${i}`);
     commentBoxRef.innerHTML = "";
+
     for (let index = 0; index < books[i].comments.length; index++) {
     commentBoxRef.innerHTML += renderCommentsTemplate(i, index);
     }
 }
 
 function sendComment(i) {
-    let nameInputRef = "Guest";
     let commentInputRef = document.getElementById(`comment_input${i}`);
-    let nameInput = nameInputRef;
+    let nameInput = "Guest"
     let commentInput = commentInputRef.value;
+
     if(commentInput == ""){
         return
     } else{
@@ -28,7 +30,35 @@ function sendComment(i) {
           "comment": commentInput
         },);
     }
+
     renderComments(i);
-    nameInputRef = "";
     commentInputRef.value = "";
+}
+
+function renderLike(i) {
+    const likeButtonRef = document.getElementById(`like_btn${i}`);
+    const likeBoxRef = document.getElementById(`like_counter${i}`);
+    likeBoxRef.innerHTML = "";
+
+    if(books[i].liked === true){
+        likeBoxRef.innerHTML = books[i].likes
+        likeButtonRef.innerHTML = renderFullHeart();
+    } else{
+        likeBoxRef.innerHTML = books[i].likes
+        likeButtonRef.innerHTML = renderEmptyHeart();
+    }
+}
+
+function changeLikeStatus(i) {
+    let likeInputRef = document.getElementById(`like_counter${i}`);
+
+    if(books[i].liked === true){
+        books[i].liked = false;
+        books[i].likes --;
+    } else{
+        books[i].liked = true;
+        books[i].likes ++;
+    }
+    
+    renderLike(i);
 }
