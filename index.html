@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Bookstore</title>
 
         <link rel="stylesheet" href="./styles/standard.css" />
-        <link rel="stylesheet" href="./style.css" />
+        <link rel="stylesheet" href="style.css" />
         <link rel="stylesheet" href="./styles/fonts.css" />
         <link rel="stylesheet" href="./styles/assets.css" />
 
         <script src="./scripts/db.js"></script>
         <script src="./scripts/template.js"></script>
-        <script src="./script.js" defer></script>
+        <script src="script.js" defer></script>
 
         <link
             rel="shortcut icon"
@@ -20,13 +20,13 @@
             type="image/x-icon"
         />
     </head>
-    <body>
-        <header>
+    <body onload="renderCards()">
+        <header class="header_main">
             <img src="./assets/icons/book_icon.png" alt="book_logo_icon" />
-            <p>Bookstore</p>
+            <h1>Bookstore</h1>
         </header>
         <main>
-            <section></section>
+            <section id="card_section" class="cards_section"></section>
         </main>
         <footer>
             <p>© 2026 Anika Mayer</p>

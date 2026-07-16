@@ -25,4 +25,9 @@ button {
     --main: rgb(28, 11, 4);
     --text: whitesmoke;
     --text_dark: rgb(164, 147, 147);
+
+    --border_bottom: 2px solid white;
+
+    --webkit-scrollbar-track: rgb(28, 11, 4);
+    --webkit-scrollbar-thumb: rgb(123, 92, 84);
 }
