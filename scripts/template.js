@@ -42,7 +42,22 @@ function renderCardsTemplate(i) {
                     <table id="comments${i}">
                     </table>
                 </div>
+                <span id="input_box" class="input_section">
+                    <input id="comment_input${i}" class="write_comment" type="text" placeholder="Schreibe einen Kommentar...">
+                    <button id="comment_send" class="send_comment" onclick="sendComment(${i})">
+                        <img src="./assets/icons/paperlane.png" alt="send_comment_button">
+                    </button>
+                </span>
             </section>
         </article>
+    `
+}
+
+function renderCommentsTemplate(i, index) {
+    return /*html*/`
+        <tr>
+            <td>[${books[i].comments[index].name}]</td>
+            <td>${books[i].comments[index].comment}</td>
+        </tr>
     `
 }

@@ -14,3 +14,28 @@
     box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
     background-color: var(--webkit-scrollbar-thumb);
 }
+
+.input_section {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+
+    .write_comment {
+        width: 230px;
+        border: none;
+        background-color: var(--comment_bg);
+        border-bottom: var(--border_bottom);
+        text-indent: 10px;
+    }
+
+    .send_comment {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            height: 30px;
+            width: auto;
+        }
+    }
+}
