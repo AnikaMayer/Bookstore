@@ -11,10 +11,12 @@ main {
 
 .header_main {
     height: 80px;
+    width: 100%;
     background: var(--header_footer);
     display: flex;
+    justify-content: center;
     align-items: center;
-    padding: 0 140px;
+    /* padding: 0 140px; */
     gap: 5px;
 
     img {
@@ -23,7 +25,8 @@ main {
     }
 
     h1 {
-        font-size: 40px;
+        /* font-size: 40px; */
+        font-size: 30px;
         font-weight: 800;
     }
 }
@@ -34,6 +37,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: sticky;
 
     p {
         color: var(--text_dark);
@@ -41,7 +45,7 @@ footer {
 }
 
 .cards_section {
-    padding: 80px 120px;
+    padding: 60px 10px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -49,19 +53,18 @@ footer {
 }
 
 .book_card {
-    height: 600px;
+    height: 640px;
     width: 300px;
     border-radius: 5%;
     background-color: var(--header_footer);
-    padding: 16px;
 }
 
 .header_card {
-    padding-bottom: 16px;
+    padding: 16px 8px;
     border-bottom: var(--border_bottom);
 
     h2 {
-        font-size: 1rem;
+        font-size: 1.125rem;
         text-align: center;
     }
 }
@@ -71,7 +74,7 @@ footer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    padding: 10px 8px;
     border-bottom: var(--border_bottom);
 
     img {
@@ -81,42 +84,78 @@ footer {
 }
 
 .info_section {
-    padding-top: 30px;
-    padding-bottom: 20px;
+    width: 300px;
+    padding: 20px 8px 16px;
     border-bottom: var(--border_bottom);
 
-    table {
+    img {
+        height: 30px;
+        width: auto;
+    }
+
+    .price_like {
         width: 100%;
         display: flex;
-        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 16px;
+    }
 
-        .price_like {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 20px;
-
-            .like {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-
-                img {
-                    height: 30px;
-                    width: auto;
-                }
-            }
-        }
+    td {
+        vertical-align: top;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
     }
 }
 
 .comment_section {
     padding-top: 20px;
+    padding: 20px 8px 16px;
+    width: 300px;
 
     .comment_list {
-        height: 100px;
-        width: 270px;
+        height: 150px;
+        width: 100%;
         overflow-y: auto;
+
+        .empty_comments {
+            text-align: left;
+            padding: 20px 0;
+
+            p {
+                color: var(--text_dark);
+            }
+        }
+
+        th {
+            font-weight: normal;
+        }
+    }
+}
+
+table {
+    text-align: left;
+
+    tbody {
+        width: 280px;
+
+        tr {
+            display: flex;
+            width: 275px;
+            padding-bottom: 5px;
+
+            th {
+                vertical-align: top;
+                width: 140px;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                white-space: nowrap;
+            }
+
+            td {
+                width: 140px;
+            }
+        }
     }
 }

@@ -15,13 +15,26 @@
     background-color: var(--webkit-scrollbar-thumb);
 }
 
+.like {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    .like_button {
+        display: flex;
+        align-items: center;
+        background: none;
+        border: none;
+    }
+}
+
 .input_section {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     padding-top: 10px;
 
     .write_comment {
-        width: 230px;
+        width: 250px;
         border: none;
         background-color: var(--comment_bg);
         border-bottom: var(--border_bottom);
@@ -32,6 +45,8 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        background: none;
+        border: none;
 
         img {
             height: 30px;
