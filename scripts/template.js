@@ -1,5 +1,5 @@
 function renderCardsTemplate(i) {
-    return /*html*/`
+    return /*html*/ `
         <article class="book_card">
             <header class="header_card">
                 <h2>${books[i].name}</h2>
@@ -8,31 +8,26 @@ function renderCardsTemplate(i) {
                 <img src="../assets/img/book_white.png" alt="">
             </section>
             <section id="info_box" class="info_section">
+                <div class="price_like">
+                    <p id="price_currency${i}">${books[i].price}</p>
+                    <div id="like_box${i}" class="like">
+                        <p id="like_counter${i}"></p>
+                        <button id="like_btn${i}" class="like_button" onclick="changeLikeStatus(${i})"></button>
+                    </div>
+                </div>
                 <table id="info">
-                    <thead>
-                        <tr class="price_like">
-                            <th>
-                                <p>${books[i].price}</p>
-                            </th>
-                            <th id="like_box${i}" class="like">
-                                <p id="like_counter${i}"></p>
-                                <button id="like_btn${i}" class="like_button" onclick="changeLikeStatus(${i})">
-                                </button>
-                            </th>
-                        </tr>
-                    </thead>
                     <tbody>
                         <tr>
-                            <td>Autor</td>
-                            <td>${books[i].author}</td>
+                            <th>Autor</th>
+                            <td>: ${books[i].author}</td>
                         </tr>
                         <tr>
-                            <td>Erscheinungsjahr</td>
-                            <td>${books[i].publishedYear}</td>
+                            <th>Erscheinungsjahr</th>
+                            <td>: ${books[i].publishedYear}</td>
                         </tr>
                         <tr>
-                            <td>Genre</td>
-                            <td>${books[i].genre}</td>
+                            <th>Genre</th>
+                            <td>: ${books[i].genre}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -40,7 +35,9 @@ function renderCardsTemplate(i) {
             <section id="comments_box" class="comment_section">
                 <h3>Kommentare</h3>
                 <div class="comment_list">
-                    <table id="comments${i}">
+                    <div id="empty_comment${i}" class="empty_comments"></div>
+                    <table>
+                        <tbody id="comments${i}"></tbody>
                     </table>
                 </div>
                 <span id="input_box" class="input_section">
@@ -51,26 +48,32 @@ function renderCardsTemplate(i) {
                 </span>
             </section>
         </article>
-    `
+    `;
 }
 
 function renderCommentsTemplate(i, index) {
-    return /*html*/`
+    return /*html*/ `
         <tr>
-            <td>[${books[i].comments[index].name}]</td>
-            <td>${books[i].comments[index].comment}</td>
+            <th>[${books[i].comments[index].name}]</th>
+            <td>: ${books[i].comments[index].comment}</td>
         </tr>
-    `
+    `;
+}
+
+function renderEmptyCommentsTemplate(i) {
+    return /*html*/ `
+            <p>Verfasse jetzt den ersten Kommentar!</p>
+        `;
 }
 
 function renderEmptyHeart() {
-    return /*html*/`
+    return /*html*/ `
             <img src="./assets/icons/heart.png" alt="like_button">
-        `
+        `;
 }
 
 function renderFullHeart() {
-    return /*html*/`
+    return /*html*/ `
             <img src="./assets/icons/heart_full.png" alt="like_button">
-        `
+        `;
 }

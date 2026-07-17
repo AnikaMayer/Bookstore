@@ -2,33 +2,40 @@ function renderCards() {
     const bookCardRef = document.getElementById("card_section");
 
     for (let i = 0; i < books.length; i++) {
-    bookCardRef.innerHTML += renderCardsTemplate(i);
-    renderComments(i);
-    renderLike(i);
+        bookCardRef.innerHTML += renderCardsTemplate(i);
+        renderComments(i);
+        renderLike(i);
+        numberToEuro(i);
     }
 }
 
 function renderComments(i) {
     const commentBoxRef = document.getElementById(`comments${i}`);
+    const emptyCommentRef = document.getElementById(`empty_comment${i}`);
     commentBoxRef.innerHTML = "";
+    emptyCommentRef.innerHTML = "";
 
-    for (let index = 0; index < books[i].comments.length; index++) {
-    commentBoxRef.innerHTML += renderCommentsTemplate(i, index);
+    if (books[i].comments.length === 0) {
+        emptyCommentRef.innerHTML = renderEmptyCommentsTemplate(i);
+    } else {
+        for (let index = 0; index < books[i].comments.length; index++) {
+            commentBoxRef.innerHTML += renderCommentsTemplate(i, index);
+        }
     }
 }
 
 function sendComment(i) {
     let commentInputRef = document.getElementById(`comment_input${i}`);
-    let nameInput = "Guest"
+    let nameInput = "Guest";
     let commentInput = commentInputRef.value;
 
-    if(commentInput == ""){
-        return
-    } else{
+    if (commentInput == "") {
+        return;
+    } else {
         books[i].comments.unshift({
-          "name": nameInput,
-          "comment": commentInput
-        },);
+            name: nameInput,
+            comment: commentInput,
+        });
     }
 
     renderComments(i);
@@ -40,11 +47,11 @@ function renderLike(i) {
     const likeBoxRef = document.getElementById(`like_counter${i}`);
     likeBoxRef.innerHTML = "";
 
-    if(books[i].liked === true){
-        likeBoxRef.innerHTML = books[i].likes
+    if (books[i].liked === true) {
+        likeBoxRef.innerHTML = books[i].likes;
         likeButtonRef.innerHTML = renderFullHeart();
-    } else{
-        likeBoxRef.innerHTML = books[i].likes
+    } else {
+        likeBoxRef.innerHTML = books[i].likes;
         likeButtonRef.innerHTML = renderEmptyHeart();
     }
 }
@@ -52,13 +59,23 @@ function renderLike(i) {
 function changeLikeStatus(i) {
     let likeInputRef = document.getElementById(`like_counter${i}`);
 
-    if(books[i].liked === true){
+    if (books[i].liked === true) {
         books[i].liked = false;
-        books[i].likes --;
-    } else{
+        books[i].likes--;
+    } else {
         books[i].liked = true;
-        books[i].likes ++;
+        books[i].likes++;
     }
-    
+
     renderLike(i);
+}
+
+function numberToEuro(i) {
+    const priceRef = document.getElementById(`price_currency${i}`);
+    const price = books[i].price;
+    const priceFormat = price.toLocaleString("de-DE", {
+        style: "currency",
+        currency: "EUR",
+    });
+    priceRef.innerHTML = priceFormat;
 }
