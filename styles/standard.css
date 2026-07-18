@@ -25,10 +25,13 @@ button {
     --main: rgb(28, 11, 4);
     --text: whitesmoke;
     --text_dark: rgb(164, 147, 147);
+    --comment_bg: rgba(94, 56, 48, 0.705);
 
     --border_bottom: 2px solid white;
-    --comment_bg: rgba(94, 56, 48, 0.705);
 
     --webkit-scrollbar-track: rgb(28, 11, 4);
     --webkit-scrollbar-thumb: rgb(123, 92, 84);
+
+    --padding_header: clamp(76px, 10dvw, 140px);
+    --header-height: 80px;
 }

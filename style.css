@@ -7,27 +7,37 @@ body {
 
 main {
     flex: 1;
+    margin-top: var(--header-height);
 }
 
 .header_main {
-    height: 80px;
+    height: var(--header-height);
     width: 100%;
     background: var(--header_footer);
     display: flex;
     justify-content: center;
     align-items: center;
-    /* padding: 0 140px; */
     gap: 5px;
+    position: fixed;
+    z-index: 1;
 
-    img {
-        height: 75px;
-        width: auto;
-    }
+    nav {
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    h1 {
-        /* font-size: 40px; */
-        font-size: 30px;
-        font-weight: 800;
+            img {
+                height: 75px;
+                width: auto;
+            }
+
+            h1 {
+                /* font-size: 40px; */
+                font-size: 30px;
+                font-weight: 800;
+            }
+        }
     }
 }
 
@@ -45,7 +55,8 @@ footer {
 }
 
 .cards_section {
-    padding: 60px 10px;
+    padding-block: 40px;
+    padding-inline: clamp(10px, calc(-21.43px + 9.82vw), 120px);
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -110,9 +121,12 @@ footer {
 }
 
 .comment_section {
-    padding-top: 20px;
     padding: 20px 8px 16px;
     width: 300px;
+
+    h3 {
+        padding-bottom: 10px;
+    }
 
     .comment_list {
         height: 150px;
@@ -121,15 +135,18 @@ footer {
 
         .empty_comments {
             text-align: left;
-            padding: 20px 0;
 
             p {
                 color: var(--text_dark);
             }
         }
 
-        th {
-            font-weight: normal;
+        tr {
+            padding-bottom: 10px;
+
+            th {
+                font-weight: normal;
+            }
         }
     }
 }
@@ -143,7 +160,6 @@ table {
         tr {
             display: flex;
             width: 275px;
-            padding-bottom: 5px;
 
             th {
                 vertical-align: top;
