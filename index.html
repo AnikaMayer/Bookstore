@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="style.css" />
         <link rel="stylesheet" href="./styles/fonts.css" />
         <link rel="stylesheet" href="./styles/assets.css" />
+        <link rel="stylesheet" href="./styles/responsive.css" />
 
         <script src="./scripts/db.js"></script>
         <script src="./scripts/template.js"></script>
@@ -20,10 +21,17 @@
             type="image/x-icon"
         />
     </head>
-    <body onload="renderCards()">
+    <body onload="renderCards()" id="page_top">
         <header class="header_main">
-            <img src="./assets/icons/book_icon.png" alt="book_logo_icon" />
-            <h1>Bookstore</h1>
+            <nav>
+                <a href="#page_top">
+                    <img
+                        src="./assets/icons/book_icon.png"
+                        alt="book_logo_icon"
+                    />
+                    <h1>Bookstore</h1>
+                </a>
+            </nav>
         </header>
         <main>
             <section id="card_section" class="cards_section"></section>
