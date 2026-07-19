@@ -1,0 +1,10 @@
+@media screen and (min-width: 1441px) {
+    .header_main,
+    footer {
+        padding: 0px max(120px, calc(50% - 720px));
+    }
+
+    .cards_section {
+        padding-inline: max(120px, calc(50% - 720px));
+    }
+}

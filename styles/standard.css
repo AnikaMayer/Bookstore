@@ -21,17 +21,23 @@ button {
 }
 
 :root {
-    --header_footer: rgb(64, 46, 41);
-    --main: rgb(28, 11, 4);
+    --header_footer: rgb(196, 146, 121);
+    --main: rgb(34, 40, 43);
+    --cards: rgb(33, 67, 74);
     --text: whitesmoke;
-    --text_dark: rgb(164, 147, 147);
-    --comment_bg: rgba(94, 56, 48, 0.705);
+    --text_dark_footer: rgb(244, 210, 193);
+    --text_dark_comment: rgb(164, 162, 162);
+    --comment_bg: rgba(22, 46, 50, 0.662);
+    --img_box_shadow: rgb(22, 46, 50);
 
-    --border_bottom: 2px solid white;
+    --border_bottom: 2px solid rgba(196, 146, 121, 0.733);
 
-    --webkit-scrollbar-track: rgb(28, 11, 4);
-    --webkit-scrollbar-thumb: rgb(123, 92, 84);
+    --webkit-scrollbar-track: rgb(34, 40, 43);
+    --webkit-scrollbar-thumb: rgb(196, 146, 121);
 
     --padding_header: clamp(76px, 10dvw, 140px);
-    --header-height: 80px;
+    --padding_cards: clamp(10px, calc(-21.43px + 9.82vw), 120px);
+    --header-footer-height: clamp(80px, calc(68.57px + 3.57vw), 120px);
+    --book_cards_width: clamp(300px, calc(280px + 6.25vw), 370px);
+    --input-width: clamp(250px, calc(230px + 6.25vw), 320px);
 }
