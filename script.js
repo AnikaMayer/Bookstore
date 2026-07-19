@@ -1,3 +1,8 @@
+function init() {
+    renderCards();
+    getFromLocalStorage();
+}
+
 function renderCards() {
     const bookCardRef = document.getElementById("card_section");
 
@@ -40,6 +45,7 @@ function sendComment(i) {
 
     renderComments(i);
     commentInputRef.value = "";
+    saveToLocalStorage(i);
 }
 
 function renderLike(i) {
@@ -68,6 +74,7 @@ function changeLikeStatus(i) {
     }
 
     renderLike(i);
+    saveToLocalStorage(i);
 }
 
 function numberToEuro(i) {
@@ -78,4 +85,28 @@ function numberToEuro(i) {
         currency: "EUR",
     });
     priceRef.innerHTML = priceFormat;
+}
+
+function saveToLocalStorage(i) {
+    localStorage.setItem(`likes${i}`, JSON.stringify(books[i].likes));
+    localStorage.setItem(`liked${i}`, JSON.stringify(books[i].liked));
+    localStorage.setItem(`comments${i}`, JSON.stringify(books[i].comments));
+}
+
+function getFromLocalStorage() {
+    for (let i = 0; i < books.length; i++) {
+        let booksLikesSaved = JSON.parse(localStorage.getItem(`likes${i}`));
+        let booksLikedSaved = JSON.parse(localStorage.getItem(`liked${i}`));
+        let booksCommentsSaved = JSON.parse(localStorage.getItem(`comments${i}`));
+
+        if (booksCommentsSaved == null) {
+            renderComments(i);
+        } else {
+            books[i].likes = booksLikesSaved;
+            books[i].liked = booksLikedSaved;
+            books[i].comments = booksCommentsSaved;
+            renderComments(i);
+            renderLike(i);
+        }
+    }
 }
