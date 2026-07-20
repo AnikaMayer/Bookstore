@@ -80,11 +80,11 @@ footer {
 }
 
 .header_card {
-    padding: 16px 8px;
+    padding: 16px clamp(8px, calc(5.714px + 0.714vw), 16px);
     border-bottom: var(--border_bottom);
 
     h2 {
-        font-size: clamp(1.125rem, calc(1.018rem + 0.536vw), 1.5rem);
+        font-size: clamp(1.125rem, calc(1.054rem + 0.357vw), 1.375rem);
         text-align: center;
     }
 }
@@ -106,7 +106,7 @@ footer {
 
 .info_section {
     width: var(--book_cards_width);
-    padding: 20px 8px 16px;
+    padding: 20px clamp(8px, calc(5.714px + 0.714vw), 16px) 16px;
     border-bottom: var(--border_bottom);
 
     img {
@@ -116,11 +116,17 @@ footer {
 
     .price_like {
         width: 100%;
-        font-size: clamp(1rem, calc(0.929rem + 0.357vw), 1.25rem);
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding-bottom: 16px;
+
+        > p {
+            color: var(--price_color);
+            text-shadow: 1px 1px var(--price_color_shadow);
+            font-size: clamp(1rem, calc(0.929rem + 0.357vw), 1.25rem);
+            font-weight: 600;
+        }
 
         .like {
             display: flex;
@@ -151,7 +157,7 @@ footer {
 }
 
 .comment_section {
-    padding: 20px 8px 16px;
+    padding: 20px clamp(8px, calc(5.714px + 0.714vw), 16px) 16px;
     width: var(--book_cards_width);
 
     h3 {

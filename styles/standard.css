@@ -21,7 +21,7 @@ button {
 }
 
 :root {
-    --header_footer: rgb(223, 131, 86);
+    --header_footer: rgb(165, 106, 76);
     --main: rgb(34, 40, 43);
     --cards: rgb(33, 67, 74);
     --text: whitesmoke;
@@ -29,6 +29,8 @@ button {
     --text_dark_comment: rgb(233, 204, 192);
     --comment_bg: rgba(22, 46, 50, 0.662);
     --img_box_shadow: rgb(22, 46, 50);
+    --price_color: #e0275e;
+    --price_color_shadow: #c28a9cde;
 
     --border_bottom: 2px solid rgba(196, 146, 121, 0.733);
 
