@@ -12,21 +12,21 @@ function renderCardsTemplate(i) {
                     <p id="price_currency${i}">${books[i].price}</p>
                     <div id="like_box${i}" class="like">
                         <p id="like_counter${i}"></p>
-                        <button id="like_btn${i}" class="like_button" onclick="changeLikeStatus(${i})"></button>
+                        <button aria-label="like vergeben" id="like_btn${i}" class="like_button" onclick="changeLikeStatus(${i})"></button>
                     </div>
                 </div>
-                <table id="info">
+                <table aria-label="Allgemeine Infos" id="info">
                     <tbody>
                         <tr>
-                            <th>Autor</th>
+                            <th scope="row">Autor</th>
                             <td>: ${books[i].author}</td>
                         </tr>
                         <tr>
-                            <th>Erscheinungsjahr</th>
+                            <th scope="row">Erscheinungsjahr</th>
                             <td>: ${books[i].publishedYear}</td>
                         </tr>
                         <tr>
-                            <th>Genre</th>
+                            <th scope="row">Genre</th>
                             <td>: ${books[i].genre}</td>
                         </tr>
                     </tbody>
@@ -42,7 +42,7 @@ function renderCardsTemplate(i) {
                 </div>
                 <span id="input_box" class="input_section">
                     <input id="comment_input${i}" class="write_comment" type="text" placeholder="Schreibe einen Kommentar...">
-                    <button id="comment_send" class="send_comment" onclick="sendComment(${i})">
+                    <button aria-label="Kommentar senden" id="comment_send" class="send_comment" onclick="sendComment(${i})">
                         <img src="./assets/icons/paperlane.png" alt="send_comment_button">
                     </button>
                 </span>
@@ -54,7 +54,7 @@ function renderCardsTemplate(i) {
 function renderCommentsTemplate(i, index) {
     return /*html*/ `
         <tr>
-            <th>[${books[i].comments[index].name}]</th>
+            <th scope="row">[${books[i].comments[index].name}]</th>
             <td>: ${books[i].comments[index].comment}</td>
         </tr>
     `;
