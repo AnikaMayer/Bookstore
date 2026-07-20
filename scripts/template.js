@@ -41,7 +41,7 @@ function renderCardsTemplate(i) {
                     </table>
                 </div>
                 <span id="input_box" class="input_section">
-                    <input id="comment_input${i}" class="write_comment" type="text" placeholder="Schreibe einen Kommentar...">
+                    <input aria-label="Kommentar schreiben" id="comment_input${i}" class="write_comment" type="text" placeholder="Schreibe einen Kommentar...">
                     <button aria-label="Kommentar senden" id="comment_send" class="send_comment" onclick="sendComment(${i})">
                         <img src="./assets/icons/paperlane.png" alt="send_comment_button">
                     </button>
