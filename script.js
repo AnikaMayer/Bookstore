@@ -33,7 +33,6 @@ function sendComment(i) {
     let commentInputRef = document.getElementById(`comment_input${i}`);
     let nameInput = "Guest";
     let commentInput = commentInputRef.value;
-
     if (commentInput == "") {
         return;
     } else {
@@ -42,7 +41,6 @@ function sendComment(i) {
             comment: commentInput,
         });
     }
-
     renderComments(i);
     commentInputRef.value = "";
     saveToLocalStorage(i);
@@ -55,10 +53,10 @@ function renderLike(i) {
 
     if (books[i].liked === true) {
         likeBoxRef.innerHTML = books[i].likes;
-        likeButtonRef.innerHTML = renderFullHeart();
+        likeButtonRef.innerHTML = renderFullHeartTemplate();
     } else {
         likeBoxRef.innerHTML = books[i].likes;
-        likeButtonRef.innerHTML = renderEmptyHeart();
+        likeButtonRef.innerHTML = renderEmptyHeartTemplate();
     }
 }
 
@@ -72,7 +70,6 @@ function changeLikeStatus(i) {
         books[i].liked = true;
         books[i].likes++;
     }
-
     renderLike(i);
     saveToLocalStorage(i);
 }

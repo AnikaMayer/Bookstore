@@ -39,5 +39,5 @@ button {
     --padding_cards: clamp(10px, calc(-21.43px + 9.82vw), 120px);
     --header-footer-height: clamp(80px, calc(68.57px + 3.57vw), 120px);
     --book_cards_width: clamp(300px, calc(280px + 6.25vw), 370px);
-    --input-width: clamp(250px, calc(230px + 6.25vw), 320px);
+    --input-width: clamp(225px, calc(203.57px + 6.7vw), 300px);
 }

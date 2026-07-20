@@ -1,7 +1,7 @@
 body {
     min-height: 100dvh;
     background-color: var(--main);
-    background-image: url(assets/img/flower-pattern-medium.png);
+    background-image: url(./assets/img/flower_pattern_medium.png);
     background-attachment: fixed;
     background-position: center;
     background-blend-mode: soft-light;
@@ -25,8 +25,7 @@ main {
     padding: 0 clamp(10px, calc(-21.43px + 9.82vw), 120px);
     position: fixed;
     z-index: 2;
-    border-bottom: 5x solid var(--cards);
-    border-bottom-right-radius: 70%;
+    border-bottom-right-radius: 50%;
 
     nav {
         a {
@@ -42,6 +41,7 @@ main {
             h1 {
                 font-size: clamp(1.875rem, calc(1.518rem + 1.786vw), 3.125rem);
                 font-weight: 800;
+                text-shadow: 2px 2px 8px var(--cards);
             }
         }
     }
@@ -54,6 +54,8 @@ footer {
     align-items: center;
     justify-content: center;
     position: sticky;
+    border-top-left-radius: 30%;
+    border-top-right-radius: 30%;
 
     p {
         color: var(--text_dark_footer);
@@ -62,7 +64,7 @@ footer {
 }
 
 .cards_section {
-    padding-block: 40px;
+    padding-block: clamp(40px, calc(28.57px + 3.57vw), 80px);
     padding-inline: var(--padding_cards);
     display: flex;
     justify-content: center;
@@ -130,6 +132,12 @@ footer {
                 align-items: center;
                 background: none;
                 border: none;
+                transition: all 250ms ease-in-out;
+            }
+
+            .like_button:hover {
+                transform: scale(1.1);
+                transition: all 250ms ease-in-out;
             }
         }
     }
@@ -174,8 +182,8 @@ footer {
 
     .input_section {
         display: flex;
-        justify-content: center;
-        padding-top: 10px;
+        justify-content: space-around;
+        padding-top: 15px;
 
         .write_comment {
             width: var(--input-width);
@@ -195,6 +203,15 @@ footer {
             img {
                 height: 30px;
                 width: auto;
+                transition: all 250ms ease-in-out;
+                border-radius: 50%;
+            }
+
+            img:hover {
+                transform: scale(1.1);
+                transition: all 250ms ease-in-out;
+                background-color: var(--webkit-scrollbar-thumb);
+                border-radius: 50%;
             }
         }
     }
@@ -210,14 +227,14 @@ table {
 
             th {
                 vertical-align: top;
-                width: 50%;
+                width: 45%;
                 text-overflow: ellipsis;
                 overflow: hidden;
                 white-space: nowrap;
             }
 
             td {
-                width: 50%;
+                width: 55%;
             }
         }
     }

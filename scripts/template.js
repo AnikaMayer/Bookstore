@@ -5,7 +5,7 @@ function renderCardsTemplate(i) {
                 <h2>${books[i].name}</h2>
             </header>
             <section id="head_box" class="img_section">
-                <img src="../assets/img/book_white.png" alt="">
+                <img src="./assets/img/book_white_medium.png" alt="white_book_img">
             </section>
             <section id="info_box" class="info_section">
                 <div class="price_like">
@@ -66,14 +66,14 @@ function renderEmptyCommentsTemplate(i) {
         `;
 }
 
-function renderEmptyHeart() {
+function renderEmptyHeartTemplate() {
     return /*html*/ `
-            <img src="./assets/icons/heart.png" alt="like_button">
+            <img src="./assets/icons/heart.png" alt="like_button_empty">
         `;
 }
 
-function renderFullHeart() {
+function renderFullHeartTemplate() {
     return /*html*/ `
-            <img src="./assets/icons/heart_full.png" alt="like_button">
+            <img src="./assets/icons/heart_full.png" alt="like_button_full">
         `;
 }
