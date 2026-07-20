@@ -21,12 +21,12 @@ button {
 }
 
 :root {
-    --header_footer: rgb(196, 146, 121);
+    --header_footer: rgb(223, 131, 86);
     --main: rgb(34, 40, 43);
     --cards: rgb(33, 67, 74);
     --text: whitesmoke;
     --text_dark_footer: rgb(244, 210, 193);
-    --text_dark_comment: rgb(164, 162, 162);
+    --text_dark_comment: rgb(233, 204, 192);
     --comment_bg: rgba(22, 46, 50, 0.662);
     --img_box_shadow: rgb(22, 46, 50);
 
