@@ -30,9 +30,9 @@ function renderComments(i) {
 }
 
 function sendComment(i) {
-    let commentInputRef = document.getElementById(`comment_input${i}`);
-    let nameInput = "Guest";
-    let commentInput = commentInputRef.value;
+    const commentInputRef = document.getElementById(`comment_input${i}`);
+    const nameInput = "Guest";
+    const commentInput = commentInputRef.value;
     if (commentInput == "") {
         return;
     } else {
@@ -61,7 +61,7 @@ function renderLike(i) {
 }
 
 function changeLikeStatus(i) {
-    let likeInputRef = document.getElementById(`like_counter${i}`);
+    const likeInputRef = document.getElementById(`like_counter${i}`);
 
     if (books[i].liked === true) {
         books[i].liked = false;
@@ -92,9 +92,9 @@ function saveToLocalStorage(i) {
 
 function getFromLocalStorage() {
     for (let i = 0; i < books.length; i++) {
-        let booksLikesSaved = JSON.parse(localStorage.getItem(`likes${i}`));
-        let booksLikedSaved = JSON.parse(localStorage.getItem(`liked${i}`));
-        let booksCommentsSaved = JSON.parse(localStorage.getItem(`comments${i}`));
+        const booksLikesSaved = JSON.parse(localStorage.getItem(`likes${i}`));
+        const booksLikedSaved = JSON.parse(localStorage.getItem(`liked${i}`));
+        const booksCommentsSaved = JSON.parse(localStorage.getItem(`comments${i}`));
 
         if (booksCommentsSaved == null) {
             renderComments(i);

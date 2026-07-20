@@ -19,27 +19,3 @@ a {
 button {
     cursor: pointer;
 }
-
-:root {
-    --header_footer: rgb(165, 106, 76);
-    --main: rgb(34, 40, 43);
-    --cards: rgb(33, 67, 74);
-    --text: whitesmoke;
-    --text_dark_footer: rgb(244, 210, 193);
-    --text_dark_comment: rgb(233, 204, 192);
-    --comment_bg: rgba(22, 46, 50, 0.662);
-    --img_box_shadow: rgb(22, 46, 50);
-    --price_color: #e0275e;
-    --price_color_shadow: #c28a9cde;
-
-    --border_bottom: 2px solid rgba(196, 146, 121, 0.733);
-
-    --webkit-scrollbar-track: rgb(34, 40, 43);
-    --webkit-scrollbar-thumb: rgb(196, 146, 121);
-
-    --padding_header: clamp(76px, 10dvw, 140px);
-    --padding_cards: clamp(10px, calc(-21.43px + 9.82vw), 120px);
-    --header-footer-height: clamp(80px, calc(68.57px + 3.57vw), 120px);
-    --book_cards_width: clamp(300px, calc(280px + 6.25vw), 370px);
-    --input-width: clamp(225px, calc(203.57px + 6.7vw), 300px);
-}

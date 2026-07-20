@@ -1,0 +1,63 @@
+.comment_list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.comment_list::-webkit-scrollbar-track {
+    padding: 2px 0;
+    background-color: var(--webkit-scrollbar-track);
+}
+
+.comment_list::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    background-color: var(--webkit-scrollbar-thumb);
+}
+
+.like_button {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    transition: all 250ms ease-in-out;
+}
+
+.like_button:hover {
+    transform: scale(1.1);
+    transition: all 250ms ease-in-out;
+}
+
+.input_section {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 15px;
+
+    .write_comment {
+        width: var(--input-width);
+        border: none;
+        background-color: var(--comment_bg);
+        border-bottom: var(--border_bottom);
+        text-indent: 10px;
+    }
+
+    .send_comment {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: none;
+        border: none;
+
+        img {
+            height: 30px;
+            width: auto;
+            transition: all 250ms ease-in-out;
+            border-radius: 50%;
+        }
+
+        img:hover {
+            transform: scale(1.1);
+            transition: all 250ms ease-in-out;
+            background-color: var(--webkit-scrollbar-thumb);
+            border-radius: 50%;
+        }
+    }
+}
